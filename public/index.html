@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detroit Budget Vehicle Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="vehicle-app">
+      <header class="vehicle-header">
+        <div>
+          <p class="eyebrow">Detroit budget vehicle agent</p>
+          <h1>Top 50 cars and trucks under $3,150</h1>
+        </div>
+        <a class="home-link" href="https://detroit.craigslist.org/search/cta?bundleDuplicates=1&max_price=3150&min_price=0&postal=48226&search_distance=100&sort=date" target="_blank" rel="noreferrer">Source Search</a>
+      </header>
+
+      <section class="agent-shell" aria-label="Vehicle search and scoring">
+        <aside class="controls" aria-label="Search controls">
+          <form id="searchForm" class="control-group">
+            <label for="postalInput">Metro Detroit ZIP</label>
+            <input id="postalInput" name="postal" inputmode="numeric" maxlength="5" value="48226">
+
+            <label for="radiusInput">Search radius</label>
+            <div class="inline-control">
+              <input id="radiusInput" name="radius" type="range" min="10" max="100" step="5" value="100">
+              <output id="radiusValue" for="radiusInput">100 mi</output>
+            </div>
+
+            <label for="maxPriceInput">Max price</label>
+            <div class="inline-control">
+              <input id="maxPriceInput" name="maxPrice" type="range" min="500" max="3150" step="50" value="3150">
+              <output id="maxPriceValue" for="maxPriceInput">$3,150</output>
+            </div>
+
+            <label for="queryInput">Optional search terms</label>
+            <input id="queryInput" name="query" placeholder="Toyota Honda Buick Ranger">
+
+            <fieldset class="source-options">
+              <legend>Automated sources</legend>
+              <label><input type="checkbox" name="source" value="craigslist" checked> Craigslist</label>
+              <label><input type="checkbox" name="source" value="autotrader" checked> AutoTrader</label>
+              <label><input type="checkbox" name="source" value="cars" checked> Cars.com</label>
+              <label><input type="checkbox" name="source" value="ebay" checked> eBay Motors</label>
+              <label><input type="checkbox" name="source" value="carvana" checked> Carvana</label>
+            </fieldset>
+
+            <button class="primary-button" type="submit">Run Search</button>
+            <a id="sourceLink" class="secondary-button" href="https://detroit.craigslist.org/search/cta?bundleDuplicates=1&max_price=3150&min_price=0&postal=48226&search_distance=100&sort=date" target="_blank" rel="noreferrer">Open Source Search</a>
+          </form>
+
+          <section class="control-group">
+            <div class="section-heading">
+              <h2>Auto Search</h2>
+              <label class="toggle-control">
+                <input id="autoRunToggle" type="checkbox">
+                <span>Hourly</span>
+              </label>
+            </div>
+            <div class="auto-run-row">
+              <label for="autoRunMinute">Minute</label>
+              <input id="autoRunMinute" type="number" min="0" max="59" value="12">
+            </div>
+            <p id="autoRunStatus" class="readout">Off</p>
+          </section>
+
+          <section class="control-group">
+            <div class="section-heading">
+              <h2>Paste Listings</h2>
+              <button id="rankPasteButton" class="small-button" type="button">Rank Paste</button>
+            </div>
+            <textarea id="pasteInput" spellcheck="false" placeholder="Paste lines like:
+2006 Toyota Corolla - $2,900 - 138,000 miles - Warren - https://...
+2004 Buick LeSabre $2,400 112k Royal Oak
+Optional: include a .jpg/.png/.webp image URL on the same line"></textarea>
+          </section>
+
+          <section class="control-group">
+            <h2>What Scores Best Here</h2>
+            <ul class="watch-list">
+              <li>Toyota Corolla, Camry, Avalon, Matrix, Pontiac Vibe</li>
+              <li>Honda Civic, Accord, Fit, CR-V, Element</li>
+              <li>Buick 3800 cars, Crown Vic, Grand Marquis, Town Car</li>
+              <li>Ford Ranger and older small pickups, only if frame rust is clean</li>
+            </ul>
+          </section>
+        </aside>
+
+        <section class="results-panel" aria-label="Ranked vehicle results">
+          <div class="results-toolbar">
+            <div>
+              <p id="statusText" class="status-text">Ready to search or rank pasted listings.</p>
+              <p id="sourceText" class="source-text">Scores favor reliability, low mileage, resale value, and Great Lakes winter survivability.</p>
+              <div id="sourceLinks" class="source-links"></div>
+            </div>
+            <button id="exportButton" class="secondary-button" type="button">Copy Top 50</button>
+            <button id="clearSavedButton" class="secondary-button" type="button">Clear Saved</button>
+          </div>
+
+          <div id="summaryGrid" class="summary-grid"></div>
+          <div id="resultsList" class="results-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
